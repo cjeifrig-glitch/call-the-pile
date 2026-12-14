@@ -478,6 +478,9 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .res .lvG{font-weight:900;font-size:15px}.res .lvG.g{color:var(--mint)}.res .lvG.r{color:#FF8A70}
 .whyL em{font-style:normal;color:var(--gold)}
 #slDrop:disabled{opacity:.45}
+.seg.cards button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;padding:6px 4px;line-height:1.15}
+.seg.cards b{font-family:var(--disp);font-weight:800;font-size:15px;color:var(--cream)}.seg.cards span{font-weight:800;font-size:12px;color:var(--cream2)}
+#slC b{color:var(--gold);font-size:15px}
 </style>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -894,20 +897,22 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1)
 const TIERS=[[.03,300],[.06,150],[.10,60]];
 const NB=20,PAY=10,MINT='#46E0A0',REDB='#FF5A66',BJ=14;
 const LEVELS=[
- {tag:'5.1',name:'Find the hidden p',ap:0,demo:'build',kind:'hidden',goal:'Slide the green zone under the pile.',how:'Grey balls show where samples land. Slide green under them.',qz:()=>AP[0].qz.slice(0,2),rounds:[
-  {p:.62,h:.12,ctx:'Hidden p: share who walk to school'},{p:.36,h:.10,ctx:'Hidden p: share who own a bike'},{p:.48,h:.08,ctx:'Hidden p: share who play music'}]},
- {tag:'5.2',name:'Pick the sample',ap:2,demo:'bias',kind:'method',goal:'Land the balls in the green zone.',how:'Pick how you ask and how many. Green pays, red loses.',qz:()=>[AP[1].qz[0],AP[2].qz[0]],rounds:[
-  {h:.10,ctx:'Truth: 60% like the new lunch'},{h:.07,ctx:'Truth: 60% like the new lunch'},{h:.05,ctx:'Truth: 60% like the new lunch'}]},
- {tag:'5.3',name:'Bell mold',ap:3,demo:'skew',kind:'bell',goal:'Slide until the pile fits the bell.',how:'Balls inside the bell pay. Balls that stick out lose.',qz:()=>AP[3].qz.slice(0,2),rounds:[
-  {p:.5,u:'students',ctx:'50% of students ride the bus'},{p:.2,u:'students',ctx:'20% of students play a sport'},{p:.05,u:'bulbs',ctx:'5% of light bulbs are broken'}]},
- {tag:'5.4',name:'Upset alert',ap:4,demo:'diff',kind:'upset',goal:"Keep the balls on A's side.",how:'Each ball is A minus B from one survey. Right of 0 pays.',qz:()=>AP[4].qz.slice(0,2),rounds:[
-  {A:.7,B:.6,max:200,ctx:'Want a later start: A 70%, B 60%'},{A:.62,B:.55,max:200,ctx:'Like the new schedule: A 62%, B 55%'},{A:.55,B:.48,max:100,ctx:'Walk to school: A 55%, B 48%'}]},
- {tag:'5.5',name:'Chip bag gate',ap:5,demo:'squeeze',kind:'gate',goal:'Land the mean weight inside the gate.',how:'Each ball is the mean weight of the bags you open.',qz:()=>AP[5].qz.slice(0,2),rounds:[
-  {mu:265,sig:8,h:4,ctx:'Bags: mean 265 g, SD 8 g'},{mu:265,sig:8,h:3,ctx:'Bags: mean 265 g, SD 8 g'},{mu:265,sig:8,h:2,ctx:'Bags: mean 265 g, SD 8 g'}]},
- {tag:'5.6',name:'Skew to bell',ap:6,demo:'skew',kind:'clt',goal:'Slide until the pile turns into a bell.',how:'Each ball is the mean of a few skewed values.',qz:()=>AP[6].qz.slice(0,2),rounds:[
-  {k:1,mu:18,u:'commutes',unit:'min',ctx:'Commutes: mean 18 min, skewed right'},{k:.5,mu:6,u:'students',unit:'$',ctx:'Snack bar spending: mean $6, very skewed'},{k:.25,mu:3,u:'students',unit:'',ctx:'Library fines: mean $3, super skewed'}]},
- {tag:'5.7',name:'Split the tests',ap:7,demo:'diff',kind:'split',goal:'Split 28 tests so A stays ahead.',how:'Each ball is mean A minus mean B. Right of 0 pays.',qz:()=>AP[7].qz.slice(0,2),rounds:[
-  {sA:10,sB:10,mu:4,ctx:'A lasts 4 h longer. SD: A 10 h, B 10 h'},{sA:5,sB:20,mu:4,ctx:'A lasts 4 h longer. SD: A 5 h, B 20 h'},{sA:20,sB:6,mu:4,ctx:'A lasts 4 h longer. SD: A 20 h, B 6 h'}]},
+ {tag:'5.1',name:'Find the hidden p',ap:0,demo:'build',kind:'hidden',goal:'Slide green to where the next balls land.',how:'One grey ball is a free sample. Slide green to it, then drop 20 more.',qz:()=>AP[0].qz.slice(0,2),rounds:[
+  {p:.56,h:.12,ctx:'Hidden p: share who walk to school'},{p:.30,h:.12,ctx:'Hidden p: share who own a bike'},{p:.72,h:.12,ctx:'Hidden p: share who play a sport'}]},
+ {tag:'5.2',name:'Spot the bias',ap:2,demo:'bias',kind:'method',goal:'Pick the sample that lands in green.',how:'Tap a sample, then drop. Biased samples miss green.',qz:()=>[AP[1].qz[0],AP[2].qz[0]],rounds:[
+  {t:.6,ctx:'Truth: 60% like the new lunch',cards:[{t:'Lunch line',n:200,p:.8},{t:'Random names',n:50,p:.6},{t:'Online poll',n:30,p:.4}]},
+  {t:.35,ctx:'Truth: 35% bike to school',cards:[{t:'Bike rack',n:300,p:.85},{t:'Every 10th name',n:80,p:.35},{t:'Random names',n:20,p:.35}]},
+  {t:.5,ctx:'Truth: 50% want a later start',cards:[{t:'My friends',n:15,p:.8},{t:'Random names',n:150,p:.5}]}]},
+ {tag:'5.3',name:'Bell mold',ap:3,demo:'skew',kind:'bell',goal:'Find the smallest n that makes a bell.',how:'Bell only if np and n(1−p) are both 10+. You get 180 for all 3 rounds.',qz:()=>AP[3].qz.slice(0,2),rounds:[
+  {p:.5,u:'students',ctx:'50% of students ride the bus'},{p:.1,u:'students',ctx:'10% of students are left handed'},{p:.25,u:'students',ctx:'25% of students play a sport'}]},
+ {tag:'5.4',name:'Catch the gap',ap:4,demo:'diff',kind:'upset',goal:'Put green where A − B will land.',how:'Each ball is p̂A − p̂B from one survey. Use pA − pB.',qz:()=>AP[4].qz.slice(0,2),rounds:[
+  {A:.7,B:.55,n:60,ctx:'Later start: A 70%, B 55%. 60 asked at each'},{A:.42,B:.6,n:80,ctx:'Like the schedule: A 42%, B 60%. 80 at each'},{A:.5,B:.5,n:100,ctx:'Walk to school: A 50%, B 50%. 100 at each'}]},
+ {tag:'5.5',name:'Chip bag gate',ap:5,demo:'squeeze',kind:'gate',goal:'Open just enough bags to hit the gate.',how:'Each ball is a mean bag weight. You get 70 bags for all 3 rounds.',qz:()=>AP[5].qz.slice(0,2),rounds:[
+  {mu:265,sig:4,h:2,ctx:'Mean 265 g, SD 4 g. Gate 263 to 267'},{mu:265,sig:8,h:3,ctx:'Mean 265 g, SD 8 g. Gate 262 to 268'},{mu:265,sig:6,h:2,ctx:'Mean 265 g, SD 6 g. Gate 263 to 267'}]},
+ {tag:'5.6',name:'Skew to bell',ap:6,demo:'skew',kind:'clt',goal:'Find the smallest n that makes a bell.',how:'Each ball is a mean of n values. You get 61 for all 3 rounds.',qz:()=>AP[6].qz.slice(0,2),rounds:[
+  {k:.5,mu:6,u:'students',ctx:'Snack bar spending: strongly skewed'},{k:0,mu:165,sig:9,u:'students',ctx:'Heights: Normal, mean 165 cm'},{k:1,mu:18,u:'commutes',ctx:'Commute times: skewed right'}]},
+ {tag:'5.7',name:'Split the tests',ap:7,demo:'diff',kind:'split',goal:'Split 28 tests to land in green.',how:'Each ball is x̄A − x̄B. Green is near the true gap of 4 h.',qz:()=>AP[7].qz.slice(0,2),rounds:[
+  {sA:3,sB:21,mu:4,ctx:'A lasts 4 h longer. SD: A 3 h, B 21 h'},{sA:21,sB:3,mu:4,ctx:'A lasts 4 h longer. SD: A 21 h, B 3 h'},{sA:12,sB:16,mu:4,ctx:'A lasts 4 h longer. SD: A 12 h, B 16 h'}]},
 ];
 LEVELS.forEach(L=>{L.les=AP[L.ap].les;L.ns=[1]});
 const EDGE=.08,MAXC=.75;
@@ -938,7 +943,7 @@ function bankTo(v){S.bank=Math.round(v);save();fmtB()}
 function maxTo(v){S.maxBank=Math.round(v);save();fmtB()}
 const betAmt=f=>Math.max(10,Math.round(S.bank*f/10)*10);
 const maxBet=f=>Math.max(10,Math.round(Math.min(S.maxBank,1500)*f/10)*10);
-function startLevel(i){const L=LEVELS[i];Object.assign(G,{li:i,L,ri:0,levelStart:S.bank,pendingHow:true});
+function startLevel(i){const L=LEVELS[i];Object.assign(G,{li:i,L,ri:0,levelStart:S.bank,pendingHow:true,bud:LV[L.kind].bud||0});
  $('#lvNum').textContent=i+1;$('#lvName').textContent=L.tag+' '+L.name;$('#rDots').innerHTML=L.rounds.map(()=>'<i></i>').join('');
  show('game');requestAnimationFrame(()=>{startRound();openLesson(false)})}
 function startRound(){$('#board').classList.remove('ghosty');G.queue=[];G.ghost=null;G.tok=(G.tok||0)+1;if(S.bank<50){bankTo(S.bank+200);toast('Max lends you $200')}const r=G.L.rounds[G.ri];G.r=r;G.st={};G.toLaunch=0;G.trueP=null;G.ab=null;$('#cnt').className='';$('#cnt').innerHTML='';clearMinis();
@@ -953,7 +958,7 @@ function chipsHTML(label,pass,m){return `<div class="ask">${label}</div><div cla
 function settle(delta,maxDelta,head,why,shown){bankTo(S.bank+delta);if(maxDelta)maxTo(S.maxBank+maxDelta);G.step='result';if(shown==null)shown=delta;delta=shown;
  const lv=S.bank-G.levelStart,last=G.ri>=2,pass=lv>0,cls=delta>0?'w':delta<0?'l':'p';
  ctl(`<div class="res ${cls}"><b>${delta>0?'+':''}${delta?money(delta):'$0'}</b><span class="lvG ${lv>0?'g':lv<0?'r':''}">${lv>0?'+':''}${money(lv)} this level</span></div><div class="whyL">${why}${last&&!pass?' <em>Finish above $0 to pass.</em>':''}</div><button class="btn wide" data-a="next">${!last?'Next round':pass?'Bonus questions':'Try the level again'}</button>`);
- onAct(()=>{G.queue=[];G.ghost=null;G.tok++;if(!last){G.ri++;startRound()}else if(pass){G.ri++;clearMinis();startQuiz(G.L.qz(),'level')}else{G.ri=0;G.levelStart=S.bank;startRound()}});
+ onAct(()=>{G.queue=[];G.ghost=null;G.tok++;if(!last){G.ri++;startRound()}else if(pass){G.ri++;clearMinis();startQuiz(G.L.qz(),'level')}else{G.ri=0;G.levelStart=S.bank;G.bud=LV[G.L.kind].bud||0;startRound()}});
  if(delta>0){SND.win();confetti();popBanner('+'+money(delta),'#46E0A0')}else if(delta<0){SND.wrong();popBanner('−'+money(-delta),'#FF6A4D');const bw=$('#boardWrap');bw.classList.remove('lose');void bw.offsetWidth;bw.classList.add('lose')}}
 function popBanner(t,c){const b=$('#banner');b.textContent=t;b.style.color=c;b.classList.remove('show');void b.offsetWidth;b.classList.add('show')}
 function dropOn(B,vals,done){G.queue=vals.map(v=>({B,v}));G.afterDrop=done;G.step='drop'}
@@ -982,110 +987,127 @@ function bellCaps(g,sd,mu){const out=[];for(let i=0;i<g.K;i++){const c=gC(g,i),E
 function evBell(P,cap){let rd=0;P.forEach((a,i)=>{if(a<1e-12)return;a=Math.min(a,1-1e-12);const pm=pmfB(NB,a);for(let x=cap[i]+1;x<=NB;x++)rd+=pm[x]*(x-cap[i])});return{gr:(NB-rd)/NB,rd:rd/NB,ev:PAY*(NB-2*rd)}}
 
 const LV={};
-/* 5.1: hidden p, slide the green zone */
-LV.hidden={n:50,
+const near=(opts,v)=>{let bi=0;opts.forEach((o,i)=>{if(Math.abs(o-v)<Math.abs(opts[bi]-v))bi=i});return bi};
+const budOpts=(base,rem)=>{if(rem<=0)return[0];const a=base.filter(n=>n<=rem);if(!a.includes(rem))a.push(rem);return a};
+/* 5.1: hidden p, one clue sample, slide the green zone */
+LV.hidden={n:50,scouts:1,noPrev:true,
  opts:r=>{const a=[];for(let c=.1;c<=.9001;c+=.02)a.push(+c.toFixed(2));return a},start:r=>20,
+ best:(r,st)=>near(st.opts,st.scouts[0]),
  lab:(r,o)=>`Green zone at ${fx(o,2)}`,
  geo:()=>geo(0,1,.02),
  side:(r,o)=>c=>Math.abs(c-o)<=r.h+1e-9?1:-1,
  probs(r,o,g){return pPmf(g,binPairs(this.n,r.p))},
  sample(r){return{v:binom(this.n,r.p)/this.n}},
- why:(r,o)=>`p was ${fx(r.p,2)}. Sample p̂'s pile up around p.`};
-/* 5.2: random or lunch line, and how many */
-LV.method={methods:[{name:'Random names',p:.6},{name:'Lunch line',p:.78}],
- opts:()=>[10,25,50,100,200],start:()=>0,
- lab:(r,o)=>`Ask ${o} students`,
- geo:()=>geo(.2,1,.02),
- side:r=>c=>Math.abs(c-.6)<=r.h+1e-9?1:-1,
- probs(r,o,g,m){return pPmf(g,binPairs(o,this.methods[m].p))},
- sample(r,o,m){return{v:binom(o,this.methods[m].p)/o}},
- why:(r,o,m)=>m?'The lunch line likes lunch more. More students never fixes bias.':`Random and ${o} students: bigger samples squeeze p̂ onto the truth.`};
-/* 5.3: Large Counts, pile fits the Normal bell */
-LV.bell={bell:true,rebuild:true,
- opts:()=>[10,20,50,100,200,400],start:()=>0,
- lab:(r,o)=>`Test ${o} ${r.u}`,
- sd:(r,o)=>Math.sqrt(r.p*(1-r.p)/o),mu:r=>r.p,
+ why:(r,o)=>`p was ${fx(r.p,2)}. Sample p̂'s pile up around p, not exactly on it.`};
+/* 5.2: pick the fair sampler */
+LV.method={cards:true,noPrev:true,
+ opts:r=>r.cards.map((_,i)=>i),start:()=>-1,
+ best:(r,st)=>{const e=st.all[0].map(F=>F.ev);return e.indexOf(Math.max(...e))},
+ lab:(r,o)=>o<0?'Tap a sample':`${r.cards[o].t}: ${r.cards[o].n} students`,
+ geo:()=>geo(0,1,.02),
+ side:r=>c=>Math.abs(c-r.t)<=.08+1e-9?1:-1,
+ probs(r,o,g){const k=r.cards[Math.max(0,o)];return pPmf(g,binPairs(k.n,k.p))},
+ sample(r,o){const k=r.cards[o];return{v:binom(k.n,k.p)/k.n}},
+ why:(r,o)=>{const k=r.cards[o];return k.p!==r.t?`${k.t} is biased: it misses the truth no matter how many you ask.`:`${k.t} is random, so p̂ lands around the truth.`}};
+/* 5.3: Large Counts with a student budget */
+LV.bell={bell:true,rule:true,rebuild:true,bud:180,
+ opts:(r)=>budOpts([10,20,30,40,50,60,80,100,120,150,180],G.bud),start:()=>0,
+ best:(r,st)=>{const i=st.opts.findIndex(n=>n*r.p>=10&&n*(1-r.p)>=10);return i<0?st.opts.length-1:i},
+ ok:(r,o)=>o>0&&o*r.p>=10&&o*(1-r.p)>=10,
+ lab:(r,o)=>o?`Test ${o} ${r.u}`:`No ${r.u} left`,
+ sd:(r,o)=>Math.sqrt(r.p*(1-r.p)/Math.max(o,1)),mu:r=>r.p,
  geo(r,o){const sd=this.sd(r,o),w=sd/3,lo=r.p-BJ*w;return geo(lo,lo+2*BJ*w,w)},
- probs(r,o,g){return pPmf(g,binPairs(o,r.p))},
+ probs(r,o,g){return pPmf(g,binPairs(Math.max(o,1),r.p))},
  sample(r,o){return{v:binom(o,r.p)/o}},
  ticks(r,o){const sd=this.sd(r,o);return{t:[r.p-3*sd,r.p,r.p+3*sd],dp:sd<.01?3:2}},
- why(r,o){const a=o*r.p,b=o*(1-r.p),ok=a>=10&&b>=10;return ok?`np = ${r2(a)} and n(1−p) = ${r2(b)}, both 10+: the pile fits the bell.`:`np = ${r2(Math.min(a,b))} is under 10: the pile is lumpy and lopsided.`}};
-/* 5.4: one A − B board */
-LV.upset={ab:true,
- opts:r=>[10,25,50,100,200].filter(n=>n<=r.max),start:()=>0,
- lab:(r,o)=>`Ask ${o} per school`,
+ why(r,o){if(!o)return 'No students left for this round. Spend only what you need.';const a=o*r.p,b=o*(1-r.p);return this.ok(r,o)?`np = ${r2(a)} and n(1−p) = ${r2(b)}, both 10+: a bell. Smallest n: ${Math.ceil(10/Math.min(r.p,1-r.p))}.`:`np = ${r2(Math.min(a,b))} is under 10, so not a bell. Need n of ${Math.ceil(10/Math.min(r.p,1-r.p))}+.`}};
+/* 5.4: catch A − B from pA and pB */
+LV.upset={ab:true,noPrev:true,
+ opts:()=>{const a=[];for(let k=-40;k<=40;k++)a.push(k/100);return a},start:()=>40,
+ best:(r,st)=>near(st.opts,r.A-r.B),
+ lab:(r,o)=>`Green zone at ${o>0?'+':''}${fx(o,2)}`,
  geo:()=>geo(-.5,.5,.02),
- side:()=>c=>c>.0099?1:c<-.0099?-1:0,
- probs(r,o,g){const a=pmfB(o,r.A),b=pmfB(o,r.B),pr=[];for(let i=0;i<=o;i++)for(let j=0;j<=o;j++){const q=a[i]*b[j];if(q>1e-13)pr.push([(i-j)/o,q])}return pPmf(g,pr)},
- sample(r,o){const a=binom(o,r.A)/o,b=binom(o,r.B)/o;return{v:a-b,ab:[fx(a,2),fx(b,2)]}},
- sdT:(r,o)=>Math.sqrt(r.A*(1-r.A)/o+r.B*(1-r.B)/o),
- why(r,o){return `SD of p̂A − p̂B = ${r3(this.sdT(r,o))} at n = ${o}. Bigger n, narrower pile, fewer upsets.`}};
-/* 5.5: bags gate */
-LV.gate={
- opts:()=>[1,2,4,8,16,32],start:()=>0,
- lab:(r,o)=>`Open ${o} bag${o>1?'s':''} per sample`,
+ side:(r,o)=>c=>Math.abs(c-o)<=.1+1e-9?1:-1,
+ probs(r,o,g){const n=r.n,a=pmfB(n,r.A),b=pmfB(n,r.B),pr=[];for(let i=0;i<=n;i++)for(let j=0;j<=n;j++){const q=a[i]*b[j];if(q>1e-13)pr.push([(i-j)/n,q])}return pPmf(g,pr)},
+ sample(r){const a=binom(r.n,r.A)/r.n,b=binom(r.n,r.B)/r.n;return{v:a-b,ab:[fx(a,2),fx(b,2)]}},
+ why(r){const sd=Math.sqrt(r.A*(1-r.A)/r.n+r.B*(1-r.B)/r.n);return `Mean of p̂A − p̂B = ${fx(r.A-r.B,2)}, standard deviation ${r3(sd)}.`}};
+/* 5.5: chip bags with a bag budget */
+LV.gate={bud:70,
+ opts:()=>budOpts([1,4,9,16,25,36,49,64],G.bud),start:()=>0,
+ best:(r,st)=>{const i=st.opts.findIndex(n=>n>0&&2*r.sig/Math.sqrt(n)<=r.h+.5);return i<0?st.opts.length-1:i},
+ lab:(r,o)=>o?`Open ${o} bag${o>1?'s':''} per sample`:'No bags left',
  geo:r=>geo(r.mu-24,r.mu+24,1),
  side:r=>c=>Math.abs(c-r.mu)<=r.h+1e-9?1:-1,
- probs(r,o,g){const s=r.sig/Math.sqrt(o);return pCdf(g,x=>Phi((x-r.mu)/s))},
+ probs(r,o,g){const s=r.sig/Math.sqrt(Math.max(o,1));return pCdf(g,x=>Phi((x-r.mu)/s))},
  sample(r,o){let t=0;for(let i=0;i<o;i++)t+=r.mu+r.sig*norm();return{v:t/o}},
- why:(r,o)=>`SD of x̄ = ${r.sig}/√${o} = ${r2(r.sig/Math.sqrt(o))} g. More bags, narrower pile.`};
-/* 5.6: CLT, skewed values turn into a bell */
-LV.clt={bell:true,rebuild:true,
- opts:()=>[1,2,5,10,30,60],start:()=>0,
- lab:(r,o)=>o===1?`Average 1 value`:`Average ${o} ${r.u}`,
- sd:(r,o)=>r.mu/Math.sqrt(r.k)/Math.sqrt(o),mu:r=>r.mu,
+ why:(r,o)=>o?`Standard deviation of x̄ = ${r.sig}/√${o} = ${r2(r.sig/Math.sqrt(o))} g. Want 2 of those inside the gate.`:'No bags left for this round. Spend only what you need.'};
+/* 5.6: CLT with a student budget */
+LV.clt={bell:true,rule:true,rebuild:true,bud:61,
+ opts:()=>budOpts([1,2,5,10,20,30,40,50,60],G.bud),start:()=>0,
+ best:(r,st)=>{const i=st.opts.findIndex(n=>LV.clt.ok(r,n));return i<0?st.opts.length-1:i},
+ ok:(r,o)=>o>0&&(r.k===0||o>=30),
+ lab:(r,o)=>o?(o===1?'Average 1 value':`Average ${o} ${r.u}`):`No ${r.u} left`,
+ sd:(r,o)=>(r.k?r.mu/Math.sqrt(r.k):r.sig)/Math.sqrt(Math.max(o,1)),mu:r=>r.mu,
  geo(r,o){const sd=this.sd(r,o),w=sd/3,lo=r.mu-BJ*w;return geo(lo,lo+2*BJ*w,w)},
- probs(r,o,g){const a=o*r.k,th=r.mu/r.k/o;return pCdf(g,x=>gammaP(a,x/th))},
- sample(r,o){return{v:gam(o*r.k,r.mu/r.k/o)}},
+ probs(r,o,g){o=Math.max(o,1);if(!r.k){const s=this.sd(r,o);return pCdf(g,x=>Phi((x-r.mu)/s))}const a=o*r.k,th=r.mu/r.k/o;return pCdf(g,x=>gammaP(a,x/th))},
+ sample(r,o){return{v:r.k?gam(o*r.k,r.mu/r.k/o):r.mu+this.sd(r,o)*norm()}},
  ticks(r,o){const sd=this.sd(r,o);return{t:[r.mu-3*sd,r.mu,r.mu+3*sd].filter(v=>v>=0),dp:sd<1?1:0}},
- why:(r,o)=>o>=30?`n = ${o}: the mean of many skewed values piles into a bell (CLT).`:`n = ${o} is small: the pile keeps the skew of the values.`};
-/* 5.7: split 28 tests, one A − B board */
+ why:(r,o)=>!o?'No students left for this round. Spend only what you need.':!r.k?'The values are already Normal, so any n gives a bell.':o>=30?`n = ${o}: 30+ skewed values average into a bell (CLT).`:`n = ${o} is under 30: the pile keeps the skew.`};
+/* 5.7: split 28 tests, catch the true difference */
 LV.split={ab:true,
- opts:()=>[4,6,8,10,12,14,16,18,20,22,24],start:()=>0,
+ opts:()=>[2,4,6,8,10,12,14,16,18,20,22,24,26],start:()=>6,
+ best:(r,st)=>{const e=st.all[0].map(F=>F.ev);return e.indexOf(Math.max(...e))},
  lab:(r,o)=>`Test ${o} of A and ${28-o} of B`,
- geo:()=>geo(-35,35,2),
- side:()=>c=>c>0?1:-1,
+ geo:r=>geo(r.mu-30,r.mu+30,1),
+ side:r=>c=>Math.abs(c-r.mu)<=4+1e-9?1:-1,
  sdT:(r,o)=>Math.sqrt(r.sA*r.sA/o+r.sB*r.sB/(28-o)),
  probs(r,o,g){const s=this.sdT(r,o);return pCdf(g,x=>Phi((x-r.mu)/s))},
  sample(r,o){const a=50+r.mu+r.sA/Math.sqrt(o)*norm(),b=50+r.sB/Math.sqrt(28-o)*norm();return{v:a-b,ab:[a.toFixed(1)+' h',b.toFixed(1)+' h']}},
- why(r,o){return `SD of x̄A − x̄B = √(${r.sA}²/${o} + ${r.sB}²/${28-o}) = ${r2(this.sdT(r,o))} h. ${r.sA===r.sB?'Equal SDs: split evenly.':'Give the noisier battery more tests.'}`}};
+ why(r,o){return `Standard deviation of x̄A − x̄B = √(${r.sA}²/${o} + ${r.sB}²/${28-o}) = ${r2(this.sdT(r,o))} h. Noisier battery gets more tests.`}};
 
 /* per-option facts: probability per bin, sides, money */
 function optFacts(c,r,o,m){const g=c.geo(r,o),P=c.probs(r,o,g,m);
+ if(c.rule){const cap=bellCaps(g,c.sd(r,o),c.mu(r)),side=cap.map(x=>x>0?1:-1),ok=c.ok(r,o);return{g,P,cap,side,gr:ok?1:0,rd:ok?0:1,ev:ok?NB*PAY:-NB*PAY}}
  if(c.bell){const cap=bellCaps(g,c.sd(r,o),c.mu(r)),side=cap.map(x=>x>0?1:-1);return Object.assign({g,P,cap,side},evBell(P,cap))}
  const f=c.side(r,o),side=[];for(let i=0;i<g.K;i++)side.push(f(gC(g,i)));return Object.assign({g,P,side},evSide(P,side))}
-const TK={upset:[[-.4,-.2,0,.2,.4],1],split:[[-30,-15,0,15,30],0],gate:[[245,255,265,275,285],0],hidden:[[0,.2,.4,.6,.8,1],1],method:[[.2,.4,.6,.8,1],1]};
+const TK={upset:[[-.4,-.2,0,.2,.4],1],gate:[[245,255,265,275,285],0],hidden:[[0,.2,.4,.6,.8,1],1],method:[[0,.2,.4,.6,.8,1],1]};
 function boardFor(c,r,o,F){const g=F.g,hi=g.lo+(g.K-1)*g.w;let tk,dp;
- if(c.ticks){const T=c.ticks(r,o);tk=T.t.filter(v=>v>=0&&v>=g.lo-1e-9&&v<=hi+1e-9);dp=T.dp}else[tk,dp]=TK[G.L.kind];
+ if(G.L.kind==='split'){tk=[r.mu-20,r.mu-10,r.mu,r.mu+10,r.mu+20];dp=0}else if(c.ticks){const T=c.ticks(r,o);tk=T.t.filter(v=>v>=0&&v>=g.lo-1e-9&&v<=hi+1e-9);dp=T.dp}else[tk,dp]=TK[G.L.kind];
  setB(board,g.lo,hi,g.w,{style:'gr',mu:c.mu?c.mu(r):(g.lo+hi)/2,ticks:tk,dp});setSide(board,F.side,!!c.bell);
  if(c.bell){board.fixedUnit=board.pileH*.6/Math.max(4,...F.cap)}else{let mx=0;(G.st.all||[[F]]).forEach(a=>a.forEach(f=>{mx=Math.max(mx,...f.P)}));board.fixedUnit=board.pileH*.6/Math.max(1.5,mx*NB)}}
 function setSide(B,side,noTint){B.cfg.noTint=noTint;B.side=side.slice();B.drawStatic()}
 function pileUnit(F){if(board.fixedUnit)return board.fixedUnit;const mx=Math.max(...F.P)*NB;return Math.min(board.step,board.pileH/Math.max(1,mx))}
 
+const MAXQ=.8;
 function sliderGame(c){return{
- setup(r,st){st.c=c;st.opts=c.opts(r);st.i=c.start(r);st.m=0;st.net=0;st.w=0;st.l=0;this.facts();
-  if(G.L.kind==='hidden'){st.F=optFacts(c,r,st.opts[st.i]);boardFor(c,r,st.opts[st.i],st.F);st.built='hidden';G.step='scout';this.panel();
-   const sc=[];for(let k=0;k<5;k++)sc.push({B:board,v:c.sample(r).v,col:COL.cream});st.scouts=sc.map(s=>s.v);dropMulti(sc,()=>{G.step='play';this.panel()});return}
+ setup(r,st){st.c=c;st.opts=c.opts(r);st.i=Math.max(0,c.start(r));st.picked=c.cards?-1:st.i;st.net=0;st.w=0;st.l=0;st.built=null;this.facts();
+  if(c.scouts){st.F=st.all[0][st.i];boardFor(c,r,st.opts[st.i],st.F);st.built=G.L.kind;G.step='scout';this.panel();
+   const sc=[];for(let k=0;k<c.scouts;k++)sc.push({B:board,v:c.sample(r).v,col:COL.cream});st.scouts=sc.map(s=>s.v);dropMulti(sc,()=>{G.step='play';this.panel()});return}
   this.pick();G.step='play';this.panel()},
- facts(){const st=G.st,r=G.r;st.all=(c.methods?c.methods.map((_,m)=>m):[0]).map(m=>st.opts.map(o=>optFacts(c,r,o,m)))},
- pick(){const st=G.st,r=G.r,o=st.opts[st.i];st.F=G.L.kind==='hidden'?optFacts(c,r,o):st.all[st.m][st.i];
-  if(c.rebuild||!board.cfg||board.cfg.style!=='gr'||G.L.kind!==st.built){boardFor(c,r,o,st.F);st.built=G.L.kind}else setSide(board,st.F.side,!!c.bell)},
- panel(){const r=G.r,st=G.st,L=G.L,hid=L.kind==='hidden';
-  ctl(`<div class="sl">${c.methods?`<div class="seg">${c.methods.map((mm,i)=>`<button data-m="${i}" class="${i===st.m?'on':''}">${mm.name}</button>`).join('')}</div>`:''}<div class="slTop"><b id="slV"></b><span id="slC"></span></div><input type="range" id="slR" min="0" max="${st.opts.length-1}" step="1" value="${st.i}" aria-label="Slider"></div><button class="btn coral wide" data-a="drop" id="slDrop">Drop ${NB} balls</button>`);
-  const upd=()=>{const o=st.opts[st.i];$('#slV').textContent=c.lab(r,o);const red=Math.round(st.F.rd*NB);$('#slC').innerHTML=hid?'':`<i class="dotR"></i>about ${red} red`;$('#slDrop').disabled=G.step!=='play'};
-  upd();const sr=$('#slR');sr.oninput=()=>{if(G.step!=='play')return;st.i=+sr.value;SND.tick();this.pick();upd()};
-  $('#ctl').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(G.step!=='play')return;st.m=+b.dataset.m;SND.tick();$('#ctl').querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));this.pick();upd()});
+ facts(){const st=G.st,r=G.r;st.all=[st.opts.map(o=>optFacts(c,r,o))]},
+ pick(){const st=G.st,r=G.r,o=st.opts[st.i];st.F=st.all[0][st.i];
+  if(c.rebuild||st.built!==G.L.kind){boardFor(c,r,o,st.F);st.built=G.L.kind}else setSide(board,st.F.side,!!c.bell)},
+ panel(){const r=G.r,st=G.st;
+  const top=c.cards?`<div class="seg cards">${r.cards.map((k,i)=>`<button data-m="${i}" class="${i===st.picked?'on':''}"><b>${k.t}</b><span>${k.n} students</span></button>`).join('')}</div>`
+   :`<div class="slTop"><b id="slV"></b><span id="slC"></span></div><input type="range" id="slR" min="0" max="${st.opts.length-1}" step="1" value="${st.i}" aria-label="Slider"${st.opts.length<2?' disabled':''}>`;
+  ctl(`<div class="sl">${top}</div><button class="btn coral wide" data-a="drop" id="slDrop">Drop ${NB} balls</button>`);
+  const upd=()=>{const o=st.opts[st.i];if(!c.cards){$('#slV').textContent=c.lab(r,o);$('#slC').innerHTML=c.bud?`<b>${G.bud}</b> left of ${c.bud}`:(c.noPrev||c.rule)?'':`<i class="dotR"></i>about ${Math.round(st.F.rd*NB)} red`}
+   $('#slDrop').disabled=G.step!=='play'||(c.cards&&st.picked<0)};
+  upd();const sr=$('#slR');if(sr)sr.oninput=()=>{if(G.step!=='play')return;st.i=+sr.value;SND.tick();this.pick();upd()};
+  $('#ctl').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(G.step!=='play')return;st.i=st.picked=+b.dataset.m;SND.tick();$('#ctl').querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));this.pick();upd()});
   st.upd=upd;onAct(()=>this.go())},
- down(x){if(G.L.kind!=='hidden'||G.step!=='play')return null;const set=x=>{const v=xv(x),st=G.st;let bi=0;st.opts.forEach((o,i)=>{if(Math.abs(o-v)<Math.abs(st.opts[bi]-v))bi=i});if(bi!==st.i){st.i=bi;$('#slR').value=bi;SND.tick();this.pick();st.upd()}};set(x);return{move:set}},
- maxPick(){const st=G.st,r=G.r;if(G.L.kind==='hidden'){let t=0;for(let k=0;k<5;k++)t+=c.sample(r).v;const v=t/5+(rnd()<.6?0:(rnd()<.5?-1:1)*.06);let bi=0;st.opts.forEach((o,i)=>{if(Math.abs(o-v)<Math.abs(st.opts[bi]-v))bi=i});return optFacts(c,r,st.opts[bi])}
-  const flat=[];st.all.forEach(a=>a.forEach(F=>flat.push(F)));const best=flat.reduce((a,b)=>b.ev>a.ev?b:a);return rnd()<.6?best:flat[Math.floor(rnd()*flat.length)]},
- go(){const r=G.r,st=G.st,o=st.opts[st.i];if(G.step!=='play')return;G.step='drop';st.net=0;st.w=0;st.l=0;st.cnt=new Array(st.F.g.K).fill(0);G.ab=null;
-  const list=[];for(let k=0;k<NB;k++){const s=c.sample(r,o,st.m);list.push({B:board,v:s.v,pay:c.bell?'bell':'side',ab:s.ab})}
+ down(x){const k=G.L.kind;if((k!=='hidden'&&k!=='upset')||G.step!=='play')return null;const set=x=>{const st=G.st,bi=near(st.opts,xv(x));if(bi!==st.i){st.i=bi;$('#slR').value=bi;SND.tick();this.pick();st.upd()}};set(x);return{move:set}},
+ maxPick(){const st=G.st,r=G.r,b=c.best(r,st),i=rnd()<MAXQ?b:Math.floor(rnd()*st.opts.length);return st.all[0][i]},
+ go(){const r=G.r,st=G.st,o=st.opts[st.i];if(G.step!=='play'||(c.cards&&st.picked<0))return;G.step='drop';st.net=0;st.w=0;st.l=0;st.cnt=new Array(st.F.g.K).fill(0);G.ab=null;if(c.bud)G.bud-=o;
+  const list=[],ok=c.rule?c.ok(r,o):null;for(let k=0;k<NB;k++){
+   if(c.bud&&!o){list.push({B:board,v:gC(st.F.g,Math.floor(rnd()*st.F.g.K)),pay:-PAY,col:REDB});continue}
+   const s=c.sample(r,o);list.push(c.rule?{B:board,v:s.v,pay:ok?PAY:-PAY,col:ok?MINT:REDB}:{B:board,v:s.v,pay:'side',ab:s.ab})}
   const MF=this.maxPick();let mn=0;for(let k=0;k<NB;k++){const u=rnd();mn+=u<MF.gr?PAY:u<MF.gr+MF.rd?-PAY:0}
-  this.panel();dropMulti(list,()=>{if(G.L.kind==='hidden')G.trueP=r.p;settle(0,mn,'',c.why(r,o,st.m),st.net)})}}}
+  this.panel();dropMulti(list,()=>{if(G.L.kind==='hidden')G.trueP=r.p;settle(0,mn,'',c.why(r,o),st.net)})}}}
 const KIND={};['hidden','method','bell','upset','gate','clt','split'].forEach(k=>KIND[k]=sliderGame(LV[k]));
 function landPay(B,b){if(!b||b.pay==null)return;const st=G.st;let p;
  if(b.pay==='bell'){st.cnt[b.bin]++;const ok=st.F.cap[b.bin]>0&&st.cnt[b.bin]<=st.F.cap[b.bin];p=ok?PAY:-PAY;const it=B.pile[b.bin][B.pile[b.bin].length-1];if(it)it.c=ok?MINT:REDB}
+ else if(typeof b.pay==='number')p=b.pay;
  else{const s=B.side[b.bin];p=s>0?PAY:s<0?-PAY:0}
  b.pay=null;bankTo(S.bank+p);st.net=(st.net||0)+p;if(p>0)st.w++;else if(p<0)st.l++;
  B.pop(B.binX(b.bin),B.topY(b.bin)-4,p>0?'+$'+p:p<0?'−$'+(-p):'$0',p>0?MINT:p<0?'#FF6A4D':'#FFF3DC');if(p<0)SND.tone(180,.08,.05,'sawtooth');else if(p>0)SND.tone(880,.05,.04,'triangle')}
@@ -1172,18 +1194,18 @@ function drawOver(){const [W,H]=sizeOver();og.clearRect(0,0,W,H);if(screen!=='ga
  const st=G.st,F=st.F,c=st.c,fy=board.floorY,pt=board.pileTop,bw=board.bw,m=board.m,k=G.L.kind;if(board.K!==F.g.K)return;
  if(c.bell){const u=board.fixedUnit;og.beginPath();F.cap.forEach((cp,i)=>{const x0=m+i*bw,y=fy-cp*u;i?og.lineTo(x0,y):og.moveTo(x0,y);og.lineTo(x0+bw,y)});og.strokeStyle=MINT;og.lineWidth=2.5;og.stroke();
   og.lineTo(m+F.cap.length*bw,fy);og.lineTo(m,fy);og.closePath();og.fillStyle='rgba(70,224,160,.13)';og.fill()}
- if(G.step==='play'&&k!=='hidden'){const u=pileUnit(F),top=board.chuteY+30;
+ if(G.step==='play'&&!c.noPrev){const u=pileUnit(F),top=board.chuteY+30;
   F.P.forEach((q,i)=>{const E=q*NB;if(E<.04)return;const x=m+i*bw+.5,w=Math.max(1,bw-1),h=Math.min(E*u,fy-top);
-   if(c.bell){const cu=Math.min(E,F.cap[i])*u;og.fillStyle='rgba(255,243,220,.2)';og.fillRect(x,fy-Math.min(cu,h),w,Math.min(cu,h));if(E>F.cap[i]){og.fillStyle='rgba(255,90,102,.6)';og.fillRect(x,fy-h,w,h-cu)}}
+   if(c.bell){const cu=(c.rule?E:Math.min(E,F.cap[i]))*u;og.fillStyle='rgba(255,243,220,.2)';og.fillRect(x,fy-Math.min(cu,h),w,Math.min(cu,h));if(!c.rule&&E>F.cap[i]){og.fillStyle='rgba(255,90,102,.6)';og.fillRect(x,fy-h,w,h-cu)}}
    else{og.fillStyle=F.side[i]>0?'rgba(70,224,160,.38)':F.side[i]<0?'rgba(255,90,102,.38)':'rgba(255,243,220,.3)';og.fillRect(x,fy-h,w,h)}});
   og.strokeStyle='rgba(255,243,220,.75)';og.lineWidth=1.5;og.beginPath();let on=false;F.P.forEach((q,i)=>{const E=q*NB;const y=fy-Math.min(E*u,fy-top),x0=m+i*bw;if(!on){og.moveTo(x0,fy);on=true}og.lineTo(x0,y);og.lineTo(x0+bw,y)});og.lineTo(m+F.P.length*bw,fy);og.stroke()}
  const ly=pt-18;
- if(c.bell){pill('Inside the bell +$10',m+4+62,ly,MINT,'#0A2427',F12);pill('Sticks out −$10',W-m-4-52,ly,REDB,'#fff',F12)}
+ if(c.rule){pill('Bell: +$10 a ball',m+4+56,ly,MINT,'#0A2427',F12);pill('Not a bell: −$10',W-m-4-56,ly,REDB,'#fff',F12)}else if(c.bell){pill('Inside the bell +$10',m+4+62,ly,MINT,'#0A2427',F12);pill('Sticks out −$10',W-m-4-52,ly,REDB,'#fff',F12)}
  else{const rs=runs(F.side).filter(q=>q.s),gr=rs.filter(q=>q.s>0);let used=[];
-  gr.forEach(q=>{const x0=m+q.a*bw,x1=m+(q.b+1)*bw;used.push(pill(c.ab?'A wins +$10':'+$10',(x0+x1)/2,ly,MINT,'#0A2427',F12))});
-  rs.filter(q=>q.s<0).forEach(q=>{const x0=m+q.a*bw,x1=m+(q.b+1)*bw,t=c.ab?'B wins −$10':'−$10';og.font=F12;const tw=og.measureText(t).width+16,cx=(x0+x1)/2;if(x1-x0<tw+6||used.some(u=>cx+tw/2>u[0]-4&&cx-tw/2<u[1]+4))return;pill(t,cx,ly,REDB,'#fff',F12)})}
- if(k==='method')vline(.6,COL.cream,null,true,pt-4);
- if(k==='upset'||k==='split')vline(0,'rgba(255,243,220,.6)',null,true,pt-4);
+  gr.forEach(q=>{const x0=m+q.a*bw,x1=m+(q.b+1)*bw;used.push(pill('+$10',(x0+x1)/2,ly,MINT,'#0A2427',F12))});
+  rs.filter(q=>q.s<0).forEach(q=>{const x0=m+q.a*bw,x1=m+(q.b+1)*bw,t='−$10';og.font=F12;const tw=og.measureText(t).width+16,cx=(x0+x1)/2;if(x1-x0<tw+6||used.some(u=>cx+tw/2>u[0]-4&&cx-tw/2<u[1]+4))return;pill(t,cx,ly,REDB,'#fff',F12)})}
+ if(k==='method')vline(G.r.t,COL.cream,null,true,pt-4);if(k==='hidden'&&st.scouts&&G.trueP==null&&G.step!=='scout')pill('clue: p̂ = '+fx(st.scouts[0],2),board.valX(st.scouts[0]),pt+56,COL.cream,'#0A2427',F12);
+ if(k==='upset')vline(0,'rgba(255,243,220,.45)',null,true,pt-4);
  if(k==='hidden'&&G.trueP!=null)vline(G.trueP,COL.cream,'p = '+fx(G.trueP,2),false,pt+22);
  if(c.ab){const now=performance.now(),a=G.ab,fl=a&&now-a.t<260;const ta=a?a.v[0]:'?',tb=a?a.v[1]:'?';
   pill('A: '+ta,m+48,16,fl?COL.gold:'rgba(255,243,220,.92)','#0A2427',"900 13px Nunito");pill('B: '+tb,W-m-48,16,fl?COL.gold:'rgba(255,243,220,.92)','#0A2427',"900 13px Nunito")}}
@@ -1220,8 +1242,10 @@ if(BOT){const rect=()=>over.getBoundingClientRect();
   xOf:v=>{const r=rect();return{x:r.left+board.valX(v),y:r.top+board.floorY-40}},
   setOpt:i=>{const s=document.querySelector('#slR');s.value=i;s.dispatchEvent(new Event('input'))},
   setM:m=>document.querySelector(`#ctl [data-m="${m}"]`).click(),
-  bestOpt:()=>{const st=G.st;if(G.L.kind==='hidden'){const v=st.scouts.reduce((a,b)=>a+b,0)/st.scouts.length;let bi=0;st.opts.forEach((o,i)=>{if(Math.abs(o-v)<Math.abs(st.opts[bi]-v))bi=i});return bi}const a=st.all[st.m].map(F=>F.ev);return a.indexOf(Math.max(...a))},
-  facts:()=>{const out=[];LEVELS.forEach((L,li)=>L.rounds.forEach((r,ri)=>{const c=LV[L.kind],o={l:li+1,r:ri+1,k:L.kind,s:[]};(c.methods?[0,1]:[0]).forEach(m=>c.opts(r).forEach(n=>{const F=optFacts(c,r,n,m);o.s.push([m,n,+F.gr.toFixed(6),+F.rd.toFixed(6),+F.ev.toFixed(3)])}));out.push(o)}));return out}}}
+  bestOpt:()=>KIND[G.L.kind]&&LV[G.L.kind].best(G.r,G.st),
+  stratOpt:t=>{const st=G.st,c=LV[G.L.kind];if(t==='correct')return c.best(G.r,st);if(c.cards){const ns=G.r.cards.map(k=>k.n);return ns.indexOf(t==='max'?Math.max(...ns):Math.min(...ns))}return t==='max'?st.opts.length-1:0},
+  choose:i=>{if(LV[G.L.kind].cards)document.querySelector(`#ctl [data-m="${i}"]`).click();else{const s=document.querySelector('#slR');s.value=i;s.dispatchEvent(new Event('input'))}},
+  facts:()=>{const out=[];const sv=[G.L,G.r,G.st,G.bud];LEVELS.forEach((L,li)=>L.rounds.forEach((r,ri)=>{const c=LV[L.kind];G.L=L;G.r=r;G.bud=c.bud||0;const opts=c.opts(r),o={l:li+1,r:ri+1,k:L.kind,s:opts.map(n=>{const F=optFacts(c,r,n);return[n,+F.gr.toFixed(6),+F.rd.toFixed(6),+F.ev.toFixed(3)]})};out.push(o)}));[G.L,G.r,G.st,G.bud]=sv;return out}}}
 
 })();
 </script>
